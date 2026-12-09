@@ -62,9 +62,5 @@ export PATH="/Users/edder/.lando/bin${PATH+:$PATH}"; #landopath
 
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
 fpath=(/Users/edder/.docker/completions $fpath)
+(( ${+_comps[docker]} )) || compinit
 # End of Docker CLI completions
-
-# mise version manager
-if [[ -s "${HOME}/.local/bin/mise" ]]; then
-  eval "$(${HOME}/.local/bin/mise activate zsh)"
-fi

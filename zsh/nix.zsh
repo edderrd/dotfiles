@@ -17,6 +17,11 @@ export EDITOR="$VISUAL"
 ## disable command history if you pre-pend you command with a space
 setopt HIST_IGNORE_SPACE
 
+# mise version manager
+if [[ -s "${HOME}/.local/bin/mise" ]]; then
+  eval "$(${HOME}/.local/bin/mise activate zsh)"
+fi
+
 # loading RVM
 [[ -s "$HOME/.rvm/scripts/rvm" ]] && . "$HOME/.rvm/scripts/rvm"
 
