@@ -5,7 +5,7 @@ local bubbles_theme = {
   normal = {
     a = { fg = mocha.base, bg = mocha.peach },
     b = { fg = mocha.text, bg = mocha.surface0 },
-    c = { fg = mocha.text, bg = mocha.base },
+    c = { fg = mocha.text, bg = "NONE" },
 
     z = { fg = mocha.base, bg = mocha.green },
   },
@@ -38,8 +38,20 @@ return {
         lualine_a = { { "mode", separator = { left = "" }, right_padding = 2 } },
         lualine_b = {
           { "filetype", icon_only = true, separator = "", padding = { left = 2, right = 0 } },
-          { LazyVim.lualine.pretty_path({ modified_sign = " ●" }) },
+          { LazyVim.lualine.pretty_path({ modified_sign = " 󰆓" }) },
+
+          {
+            function()
+              return ""
+            end,
+            cond = function()
+              return vim.bo.modified
+            end,
+            color = { fg = mocha.peach },
+            padding = { left = 0, right = 1 },
+          },
         },
+
         lualine_c = {
           {
             "%w",
@@ -98,20 +110,55 @@ return {
           },
         },
         lualine_y = {
-          { "branch", draw_empty = true, padding = { left = 1, right = 1 } },
+          {
+            "diff",
+            symbols = {
+              added = icons.git.added,
+              modified = icons.git.modified,
+              removed = icons.git.removed,
+            },
+            source = function()
+              local gitsigns = vim.b.gitsigns_status_dict
+              if gitsigns then
+                return {
+                  added = gitsigns.added,
+                  modified = gitsigns.changed,
+                  removed = gitsigns.removed,
+                }
+              end
+            end,
+          },
+          {
+            function()
+              return "│"
+            end,
+            cond = function()
+              local s = vim.b.gitsigns_status_dict
+              return s ~= nil and ((s.added or 0) + (s.changed or 0) + (s.removed or 0)) > 0
+            end,
+            color = { fg = mocha.surface2 },
+            padding = { left = 0, right = 0 },
+          },
+          {
+            "branch",
+            draw_empty = true,
+            padding = { left = 1, right = 1 },
+            icon = { "󰘬", align = "left" },
+          },
         },
         lualine_z = {
-          { "%L%p%%", separator = { right = "" }, padding = { left = 1, right = 1 } },
+          { "%3l:%-2v│%3p%%│ %L", separator = { right = "" }, padding = { left = 1, right = 1 } },
         },
       },
       inactive_sections = {
         lualine_a = {
           { "filetype", icon_only = true, separator = { left = "" }, padding = { left = 2, right = 0 } },
-          { LazyVim.lualine.pretty_path({ modified_sign = " ●" }) },
+          { LazyVim.lualine.pretty_path({ modified_sign = " 󰆓" }) },
         },
         lualine_b = {},
         lualine_c = {},
         lualine_x = {
+          { "branch", draw_empty = true, padding = { left = 1, right = 1 } },
           { "diagnostics" },
         },
         lualine_y = {},
