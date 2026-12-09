@@ -49,3 +49,36 @@ rex.bind("ctrl+4", "pane.send_key", { key = "ctrl+\\" })
 rex.bind("ctrl+-", "pane.send_key", { key = "ctrl+shift+-" })
 rex.bind("ctrl+5", "pane.send_key", { key = "ctrl+]" })
 rex.bind("ctrl+6", "pane.send_key", { key = "ctrl+shift+6" })
+
+-- tmux, continued (~/.tmux.conf and its sourced plugin configs)
+-- Every tmux binding is already above: the existing init.lua lines won all
+-- tmux/init.lua conflicts, so this source adds no new bindings.
+
+-- Ghostty, continued (~/.config/ghostty/config)
+-- shift+cmd+f is already above: the existing init.lua line won the conflict.
+
+-- kitty, continued (~/.config/kitty/kitty.conf)
+rex.action{
+  name = "kitty_hints",
+  title = "Kitty Hints",
+  run = function(ctx, args)
+    rex.exec{ "kitten", "hints" }
+  end,
+}
+rex.bind("ctrl+shift+e", "kitty_hints")
+
+rex.action{
+  name = "kitty_hyperlink_hints",
+  title = "Kitty Hyperlink Hints",
+  run = function(ctx, args)
+    rex.exec{ "kitten", "hints", "--type", "hyperlink" }
+  end,
+}
+rex.bind("ctrl+shift+p>y", "kitty_hyperlink_hints")
+
+-- WezTerm, continued (~/.config/wezterm/wezterm.lua)
+-- Every translatable WezTerm key is already above: existing init.lua won all
+-- WezTerm/init.lua conflicts, and tmux or kitty won the source-to-source ones.
+
+-- Alacritty (~/.config/alacritty/alacritty.yml)
+-- No active key bindings: every [[keyboard.bindings]] entry is commented out.
