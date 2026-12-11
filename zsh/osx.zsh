@@ -64,3 +64,6 @@ export PATH="/Users/edder/.lando/bin${PATH+:$PATH}"; #landopath
 fpath=(/Users/edder/.docker/completions $fpath)
 (( ${+_comps[docker]} )) || compinit
 # End of Docker CLI completions
+
+## worktrunk command
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
