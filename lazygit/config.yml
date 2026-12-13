@@ -1,3 +1,6 @@
+os:
+  editCommand: "nvim"
+  editCommandTemplate: "{{editor}} +{{line}} -- {{filename}}"
 gui:
   ## stuff relating to the UI
   scrollHeight: 2

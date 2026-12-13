@@ -21,8 +21,8 @@ fi
 # Linux only settings
 if [ "$machine" = "Linux" ]; then
   ln -s "$DOTFILES_FOLDER/.linuxrc" "$HOME/.linuxrc"
-  ln -s "$DOTFILES_FOLDER/lazygit" "$XDG_CONFIG_HOME/lazygit"
 fi
+ln -s "$DOTFILES_FOLDER/lazygit" "$XDG_CONFIG_HOME/lazygit"
 ln -s "$DOTFILES_FOLDER/nvim" "$HOME/.config/nvim"
 ln -s "$DOTFILES_FOLDER/.tmux.conf" "$HOME/.tmux.conf"
 # ln -s "$DOTFILES_FOLDER/.tmux" "$HOME/.tmux"
