@@ -20,6 +20,52 @@ local bubbles_theme = {
   },
 }
 
+-- Repo-wide changed-file count (staged, unstaged, untracked and modified submodules).
+-- Computed async and cached per cwd so the statusline never blocks.
+local repo_diff = { cache = {}, pending = {} }
+
+function repo_diff.refresh()
+  local cwd = vim.fn.getcwd()
+  if repo_diff.pending[cwd] then
+    return
+  end
+  repo_diff.pending[cwd] = true
+  vim.system(
+    { "git", "-C", cwd, "status", "--porcelain" },
+    { text = true },
+    vim.schedule_wrap(function(res)
+      repo_diff.pending[cwd] = nil
+      local files = 0
+      if res.code == 0 then
+        for _ in (res.stdout or ""):gmatch("[^\n]+") do
+          files = files + 1
+        end
+      end
+      local prev = repo_diff.cache[cwd]
+      repo_diff.cache[cwd] = files
+      if prev ~= files then
+        pcall(require("lualine").refresh)
+      end
+    end)
+  )
+end
+
+function repo_diff.get()
+  local cached = repo_diff.cache[vim.fn.getcwd()]
+  if not cached then
+    repo_diff.refresh()
+  end
+  return cached or 0
+end
+
+vim.api.nvim_create_autocmd(
+  { "BufWritePost", "FocusGained", "DirChanged", "TermClose", "ShellCmdPost", "VimEnter" },
+  {
+    group = vim.api.nvim_create_augroup("lualine_repo_diff", { clear = true }),
+    callback = repo_diff.refresh,
+  }
+)
+
 return {
   "nvim-lualine/lualine.nvim",
   config = function()
@@ -138,6 +184,26 @@ return {
             end,
             color = { fg = mocha.surface2 },
             padding = { left = 0, right = 0 },
+          },
+          {
+            function()
+              return "± " .. repo_diff.get()
+            end,
+            cond = function()
+              return repo_diff.get() > 0
+            end,
+            color = { fg = mocha.peach },
+            padding = { left = 1, right = 0 },
+          },
+          {
+            function()
+              return "│"
+            end,
+            cond = function()
+              return repo_diff.get() > 0
+            end,
+            color = { fg = mocha.surface2 },
+            padding = { left = 1, right = 0 },
           },
           {
             "branch",
