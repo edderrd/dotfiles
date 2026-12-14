@@ -58,23 +58,33 @@ rex.bind("ctrl+6", "pane.send_key", { key = "ctrl+shift+6" })
 -- shift+cmd+f is already above: the existing init.lua line won the conflict.
 
 -- kitty, continued (~/.config/kitty/kitty.conf)
-rex.action{
-  name = "kitty_hints",
-  title = "Kitty Hints",
-  run = function(ctx, args)
-    rex.exec{ "kitten", "hints" }
-  end,
-}
+rex.action({
+	name = "kitty_hints",
+	title = "Kitty Hints",
+	run = function(ctx, args)
+		rex.exec({ "kitten", "hints" })
+	end,
+})
 rex.bind("ctrl+shift+e", "kitty_hints")
 
-rex.action{
-  name = "kitty_hyperlink_hints",
-  title = "Kitty Hyperlink Hints",
-  run = function(ctx, args)
-    rex.exec{ "kitten", "hints", "--type", "hyperlink" }
-  end,
-}
+rex.action({
+	name = "kitty_hyperlink_hints",
+	title = "Kitty Hyperlink Hints",
+	run = function(ctx, args)
+		rex.exec({ "kitten", "hints", "--type", "hyperlink" })
+	end,
+})
 rex.bind("ctrl+shift+p>y", "kitty_hyperlink_hints")
+
+-- nvim navigator
+local data = os.getenv("XDG_DATA_HOME") or (os.getenv("HOME") .. "/.local/share")
+local plugin = data .. "/nvim/lazy/rex-navigator.nvim"
+local ok, err = pcall(function()
+	dofile(plugin .. "/rex/navigator.lua").setup()
+end)
+if not ok then
+	rex.log("warn", "rex-navigator not loaded: " .. tostring(err))
+end
 
 -- WezTerm, continued (~/.config/wezterm/wezterm.lua)
 -- Every translatable WezTerm key is already above: existing init.lua won all
