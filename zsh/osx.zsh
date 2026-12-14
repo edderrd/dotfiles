@@ -47,7 +47,7 @@ alias confetti="open raycast://confetti"
 FPATH="/opt/homebrew/share/zsh/site-functions:${FPATH}"
 
 # pnpm
-export PNPM_HOME="/Users/edder/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
