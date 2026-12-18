@@ -33,7 +33,8 @@ git:
   merging:
     manualCommit: false
     args: ""
-  skipHookPrefix: "WIP"
+  skipHookPrefixes:
+    - "WIP"
   autoFetch: true
 update:
   method: prompt # can be: prompt | background | never
