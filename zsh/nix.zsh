@@ -227,3 +227,6 @@ setopt hist_verify
 
 # spaceship
 source "$HOME/.zsh/spaceship/spaceship.zsh"
+
+# starship
+# source "$HOME/.zsh/starship.zsh"

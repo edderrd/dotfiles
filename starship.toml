@@ -24,7 +24,7 @@ vimcmd_symbol = "[╰─](green)"
 
 [cmd_duration]
 format = "  [took]($style) [$duration]($style) "
-style="141"
+style = "141"
 
 # Shows an icon that should be included by zshrc script based on the distribution or os
 [env_var.STARSHIP_DISTRO]
