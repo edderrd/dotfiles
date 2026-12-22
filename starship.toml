@@ -10,6 +10,9 @@ format = """\
  [╭╴](238)$env_var \
  $all(238)$character"""
 
+# Right prompt: background jobs ($all on the left skips modules used here)
+right_format = """$cmd_duration$jobs"""
+
 # new config
 # format = """$env_var $all"""
 
@@ -17,13 +20,13 @@ format = """\
 [character]
 # old config
 success_symbol = "[╰─►](238)"
-error_symbol = "[╰─󰞔](196)"
+error_symbol = "[╰─󰞔 ](196)"
 vimcmd_symbol = "[╰─](green)"
 # success_symbol = ""
 # error_symbol = ""
 
 [cmd_duration]
-format = "  [took]($style) [$duration]($style) "
+format = "[󰔟]($style) [$duration]($style) "
 style = "141"
 
 # Shows an icon that should be included by zshrc script based on the distribution or os
@@ -37,40 +40,41 @@ style = "gray"
 [username]
 style_user = "gray"
 style_root = "red"
-format = " [ ]($style)[$user]($style) "
+format = "[│](238) [ ]($style)[$user]($style) [│](238)"
 disabled = false
 show_always = false
 
 [hostname]
 ssh_only = true
-format = " [$ssh_symbol$hostname]($style) "
+format = " [$ssh_symbol$hostname]($style) [│](238)"
 disabled = false
 style = "cyan"
 ssh_symbol = "  "
 
 [jobs]
-disabled = true
-symbol = '+ '
-number_threshold = 4
+disabled = false
+symbol = "󰓦 "
+style = "bold blue"
+number_threshold = 1
 symbol_threshold = 1
 
 [directory]
 truncation_length = 3
 truncation_symbol = "…/"
-home_symbol = " ~"
+home_symbol = "~"
 read_only_style = "197"
 read_only = "  "
-format = " [$path]($style)[$read_only]($read_only_style) "
+format = " [$path]($style)[$read_only]($read_only_style) "
 
 [git_branch]
-symbol = " "
-format = " [$symbol$branch]($style) "
+symbol = "󰊢 "
+format = "[│](238) [$symbol$branch]($style) "
 # truncation_length = 4
 truncation_symbol = "…/"
 style = "yellow"
 
 [git_status]
-format = '[$modified$untracked$conflicted$ahead_behind]($style) '
+format = '([$modified$untracked$conflicted$ahead_behind ]($style))'
 # format = '[$all_status$ahead_behind]($style) '
 style = "yellow"
 conflicted = "🏳"
@@ -83,29 +87,29 @@ behind = "󰁆${count}"
 stashed = " "
 modified = " "
 staged = '[++\($count\)](green)'
-renamed = "襁 "
-deleted = " "
+renamed = "襁"
+deleted = " "
 
 [kubernetes]
-format = ' [ﴱ $context\($namespace\)](bold purple) '
+format = '[│](238) [ﴱ $context\($namespace\)](bold purple) '
 disabled = true
 
 # (deactivated because of no space left)
 #
 [terraform]
-format = " [ terraform $version]($style) 壟 [$workspace]($style) "
+format = "[│](238) [ terraform $version]($style) 壟 [$workspace]($style) "
 disabled = true
 
 [vagrant]
-format = " [ vagrant $version]($style) "
+format = "[│](238) [ vagrant $version]($style) "
 disabled = true
 
 [docker_context]
-format = " [ $context](bold blue) "
+format = "[│](238) [ $context](bold blue) "
 disabled = true
 
 [helm]
-format = " [ $version](bold purple) "
+format = "[│](238) [ $version](bold purple) "
 disabled = true
 
 [python]
@@ -115,19 +119,42 @@ disabled = false
 pyenv_version_name = true
 
 [nodejs]
-format = " [ $version](green) "
+format = "[│](238) [󰎙 $version](green) "
 disabled = false
 
 [ruby]
-format = " [ $version]($style) "
-disabled = true
+format = "[│](238) [ $version]($style) "
+disabled = false
 
 [package]
-disabled = true
+disabled = false
 
 [php]
-format = " [ $version]($style) "
-disabled = true
+format = "[│](238) [ $version]($style) "
+disabled = false
 
 [aws]
+disabled = false
+
+[gcloud]
+format = "[│](238) [$symbol$account(@$domain)]($style) "
+symbol = "󱇶 "
+style = "blue"
 disabled = true
+
+[direnv]
+disabled = false
+
+[localip]
+ssh_only = true
+format = '@[$localipv4](bold red) '
+disabled = false
+
+[mise]
+disabled = false
+format = "[│](238) [$symbol$health]($style) "
+# symbol = "\uf0ad "            # nf-fa-wrench
+symbol = ""
+healthy_symbol = "\uf00c"   # nf-fa-check
+unhealthy_symbol = "\uf071" # nf-fa-warning
+style = "bold purple"

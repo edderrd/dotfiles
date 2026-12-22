@@ -226,7 +226,7 @@ setopt hist_ignore_dups
 setopt hist_verify
 
 # spaceship
-source "$HOME/.zsh/spaceship/spaceship.zsh"
+# source "$HOME/.zsh/spaceship/spaceship.zsh"
 
 # starship
-# source "$HOME/.zsh/starship.zsh"
+source "$HOME/.zsh/starship.zsh"
