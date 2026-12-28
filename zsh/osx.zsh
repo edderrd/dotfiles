@@ -42,7 +42,7 @@ else
 fi
 
 ## raycast confetti
-alias confetti="open raycast://confetti"
+# alias confetti="open raycast://confetti"
 
 FPATH="/opt/homebrew/share/zsh/site-functions:${FPATH}"
 
@@ -67,3 +67,23 @@ fpath=(/Users/edder/.docker/completions $fpath)
 
 ## worktrunk command
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+
+## show a rex notification when you append at the end using a `; fin`
+
+autoload -Uz add-zsh-hook
+_fin_remember() { _FIN_LINE="$1" }            # zsh passes the full command line, e.g. "npm i; fin"
+add-zsh-hook preexec _fin_remember
+
+fin() {
+  local s=$?                                   # exit status of the command before it
+  local msg
+  if (( $# )); then msg="$*"; else msg="$_FIN_LINE"; fi
+  msg="${msg//[[:cntrl:]]/ }"                  # the protocol forbids control chars (newline, tab)
+  msg="${msg#"${msg%%[![:space:]]*}"}"         # trim leading spaces
+  (( ${#msg} > 200 )) && msg="${msg[1,200]}..."   # protocol cap is 2048 bytes; keep it readable
+  local state=done
+  [[ $s -ne 0 ]] && { state=error; msg="$msg (exit $s)"; }
+  printf '\033]7501;state=%s:app=shell:msg=%s\033\\' \
+    "$state" "$(printf '%s' "${msg:-Command finished}" | base64 | tr -d '\n')"
+  return $s
+}
