@@ -45,23 +45,18 @@ splashUpdatesIndex: 0
 confirmOnQuit: false
 keybinding:
   universal:
-    quit: "q"
-    quit-alt1: "<c-c>"
+    quit: ["q", "<c-c>"]
     return: "<esc>"
     quitWithoutChangingDirectory: "Q"
     togglePanel: "<tab>"
-    prevItem: "<up>"
-    nextItem: "<down>"
-    prevItem-alt: "k"
-    nextItem-alt: "j"
+    prevItem: ["<up>", "k"]
+    nextItem: ["<down>", "j"]
     prevPage: ","
     nextPage: "."
-    gotoTop: "<"
-    gotoBottom: ">"
-    prevBlock: "<left>"
-    nextBlock: "<right>"
-    prevBlock-alt: "h"
-    nextBlock-alt: "l"
+    gotoTop: ["<", <home>]
+    gotoBottom: [">", <end>]
+    prevBlock: ["<left>", "h", <backtab>]
+    nextBlock: ["<right>", "l", <tab>]
     nextMatch: "n"
     prevMatch: "N"
     startSearch: "/"
@@ -73,12 +68,8 @@ keybinding:
     new: "n"
     edit: "e"
     openFile: "o"
-    scrollUpMain: "<pgup>"
-    scrollDownMain: "<pgdown>"
-    scrollUpMain-alt1: "K"
-    scrollDownMain-alt1: "J"
-    scrollUpMain-alt2: "<c-u>"
-    scrollDownMain-alt2: "<c-d>"
+    scrollUpMain: ["<pgup>", "K", "<c-u>"]
+    scrollDownMain: ["<pgdown>", "J", "<c-d>"]
     executeShellCommand: ":"
     createRebaseOptionsMenu: "m"
     pushFiles: "P"
