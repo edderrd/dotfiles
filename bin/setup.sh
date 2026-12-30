@@ -33,6 +33,8 @@ ln -s "$DOTFILES_FOLDER/.gitconfig" "$HOME/.gitconfig"
 ln -s "$DOTFILES_FOLDER/zsh" "$HOME/.zsh"
 ln -s "$DOTFILES_FOLDER/.zshrc" "$HOME/.zshrc"
 ln -s "$DOTFILES_FOLDER/starship.toml" "$HOME/.config/starship.toml"
+# starship prompt PR status script (referenced by starship.toml via $HOME/dotfiles/starship)
+chmod +x "$DOTFILES_FOLDER/starship/pr-status.sh"
 ln -s "$DOTFILES_FOLDER/spaceship.zsh" "$HOME/.config/spaceship.zsh"
 ln -s "$DOTFILES_FOLDER/aerospace" "$HOME/.config/aerospace"
 ln -s "$DOTFILES_FOLDER/yazi" "$HOME/.config/yazi"

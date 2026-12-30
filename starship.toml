@@ -158,3 +158,34 @@ symbol = ""
 healthy_symbol = "\uf00c"   # nf-fa-check
 unhealthy_symbol = "\uf071" # nf-fa-warning
 style = "bold purple"
+
+# PR status for the current branch (needs `gh`, results cached 60s)
+# red: failing checks / changes requested / conflicts
+# yellow: draft / review required / checks running
+# green: checks pass, nothing blocking
+[custom.pr_red]
+command = "$HOME/dotfiles/starship/pr-status.sh label"
+when = '[ "$($HOME/dotfiles/starship/pr-status.sh state 2>/dev/null)" = red ]'
+symbol = " "
+format = "[│](238) [$symbol$output]($style) "
+style = "bold red"
+shell = ["bash", "--noprofile", "--norc"]
+unsafe_no_escape = true
+
+[custom.pr_yellow]
+command = "$HOME/dotfiles/starship/pr-status.sh label"
+when = '[ "$($HOME/dotfiles/starship/pr-status.sh state 2>/dev/null)" = yellow ]'
+symbol = " "
+format = "[│](238) [$symbol$output]($style) "
+style = "bold yellow"
+shell = ["bash", "--noprofile", "--norc"]
+unsafe_no_escape = true
+
+[custom.pr_green]
+command = "$HOME/dotfiles/starship/pr-status.sh label"
+when = '[ "$($HOME/dotfiles/starship/pr-status.sh state 2>/dev/null)" = green ]'
+symbol = " "
+format = "[│](238) [$symbol$output]($style) "
+style = "bold green"
+shell = ["bash", "--noprofile", "--norc"]
+unsafe_no_escape = true
