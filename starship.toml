@@ -159,6 +159,11 @@ healthy_symbol = "\uf00c"   # nf-fa-check
 unhealthy_symbol = "\uf071" # nf-fa-warning
 style = "bold purple"
 
+[swift]
+disabled = false
+symbol = " "
+format = "[│](238) [$symbol$version]($style) "
+
 # PR status for the current branch (needs `gh`, results cached 60s)
 # red: failing checks / changes requested / conflicts
 # yellow: draft / review required / checks running
